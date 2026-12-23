@@ -1,5 +1,7 @@
 # crDroid 13.2 for Nothing Phone (2) / Pong
 
+> All changes was made by me, README and some changes was reviewed by AI using DeepSeek V4.1 Flash 1214 (My native language is spanish, if I was going to write in english, this will be just 5 lines saying "soo I mean...", thats the reason)
+
 Build configuration, local manifest, patches and release-signing helpers for
 **crDroid 13.2 (Android 17 / LineageOS 24.0 base)** on Nothing Phone (2)
 (`Pong`, `A065`, SM8475).
