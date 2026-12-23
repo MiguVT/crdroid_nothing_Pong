@@ -1,0 +1,53 @@
+From 046b8a5ce11e3c4c1878eb7c7de5a4142e0777af Mon Sep 17 00:00:00 2001
+From: MiguVT <contacto@miguvt.com>
+Date: Wed, 23 Dec 2026 02:12:49 +0100
+Subject: [PATCH] releasetools: support ZipFile in PartitionMapFromTargetFiles
+
+sign_target_files_apks passes a ZipFile to common.LoadInfoDict, which now
+reaches PartitionMapFromTargetFiles via PartitionBuildProps. Handle ZipFile
+and zip paths by scanning entry names instead of calling os.path.exists() on
+a non-path object, which crashed release signing with a TypeError.
+
+Signed-off-by: MiguVT <contacto@miguvt.com>
+---
+ tools/releasetools/common.py | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/tools/releasetools/common.py b/tools/releasetools/common.py
+index 816cf59963..3da74833dd 100644
+--- a/tools/releasetools/common.py
++++ b/tools/releasetools/common.py
+@@ -1388,10 +1388,29 @@ def PartitionMapFromTargetFiles(target_files_dir):
+       "odm_dlkm": ["ODM_DLKM", "VENDOR/odm_dlkm", "SYSTEM/vendor/odm_dlkm"],
+       "system_dlkm": ["SYSTEM_DLKM", "SYSTEM/system_dlkm"],
+   }
++  if isinstance(target_files_dir, zipfile.ZipFile):
++    entries = target_files_dir.namelist()
++  elif zipfile.is_zipfile(target_files_dir):
++    with zipfile.ZipFile(target_files_dir, "r", allowZip64=True) as zfp:
++      entries = zfp.namelist()
++  else:
++    entries = None
++
++  if entries is not None:
++    dirs = set()
++    for entry in entries:
++      parts = entry.rstrip("/").split("/")
++      for i in range(1, len(parts)):
++        dirs.add("/".join(parts[:i]))
++
+   partition_map = {}
+   for partition, subdirs in possible_subdirs.items():
+     for subdir in subdirs:
+-      if os.path.exists(os.path.join(target_files_dir, subdir)):
++      if entries is not None:
++        exists = subdir in dirs
++      else:
++        exists = os.path.exists(os.path.join(target_files_dir, subdir))
++      if exists:
+         partition_map[partition] = subdir
+         break
+   return partition_map
+-- 
+2.56.1
+

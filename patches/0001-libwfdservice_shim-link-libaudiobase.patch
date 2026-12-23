@@ -1,0 +1,34 @@
+From 12d33e98fe39a7e31f9866915d0d96cc42572894 Mon Sep 17 00:00:00 2001
+From: Ghosuto <clash.raja10@gmail.com>
+Date: Mon, 27 Jul 2026 18:21:17 +0000
+Subject: [PATCH] libwfdservice_shim: Link against libaudiobase
+
+AudioSystem::setDeviceConnectionState() is compiled into
+libaudiobase.so, not libaudioclient.so, in the current
+frameworks/av split. libaudioclient only re-exports
+libaudiobase's headers, not its symbols, so the shim failed
+to link with an undefined symbol error.
+
+Add libaudiobase to shared_libs to fix the link.
+
+Signed-off-by: Ghosuto <clash.raja10@gmail.com>
+Signed-off-by: MiguVT <contacto@miguvt.com>
+---
+ Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Android.bp b/Android.bp
+index 036cbec..f5ec08f 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -678,6 +678,7 @@ cc_library_shared {
+         "android.media.audio.common.types-V5-cpp",
+         "audioclient-types-aidl-cpp",
+         "libaudioclient",
++        "libaudiobase",
+         "libaudiofoundation",
+         "libutils",
+     ],
+-- 
+2.56.1
+
