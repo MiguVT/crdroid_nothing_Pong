@@ -11,20 +11,26 @@ Maintained by [@miguvt](https://github.com/MiguVT).
 ## What is here
 
 - `local_manifests/pong.xml` — crDroid `17.0` manifest overlay:
-  Pong-Development device tree, vendor blobs, kernel + modules + devicetrees
-  (branch `17`), display HAL fork (branch `17`), ParanoidGlyph (branch `17`),
-  GlyphAdapter and hardware/dolby (branch `16`), matching Pong-Development's
-  `setup_script` without destructive cloning.
-- `patches/` — two minimal source fixes, kept as `git format-patch` commits:
+  - Pong-Development device tree, vendor blobs, kernel + modules + devicetrees
+    (branch `17`), display HAL fork (branch `17`), ParanoidGlyph (branch `17`),
+    GlyphAdapter and hardware/dolby (branch `16`), matching Pong-Development's
+    `setup_script` without destructive cloning.
+  - `MiguVT/android_build` branch `17.0-pong` (override for `build/make`) and
+    `MiguVT/android_hardware_lineage_compat` branch `lineage-24.0-pong`
+    (override for `hardware/lineage/compat`), carrying the two Pong fixes as
+    normal git commits.
+- `patches/` — the same two fixes as `git format-patch` commits, kept for
+  upstream submission and as a fallback when syncing against unmodified
+  upstream repositories:
   1. `hardware/lineage/compat`: `libwfdservice_shim: Link against libaudiobase`
      (upstream `Lunaris-Stagging` commit, also applied by Pong-Development's
      setup script). Fixes the undefined `AudioSystem::setDeviceConnectionState`.
   2. `build/make`: `releasetools: support ZipFile in PartitionMapFromTargetFiles`.
      Fixes a crash when `sign_target_files_apks` loads partition build props
      from a target_files zip on this Android 17 snapshot.
-- `scripts/`: `apply-patches.sh`, `build.sh`, `sign-release.sh`,
-  `generate-release-keys.sh`, and the optional NixOS FHS definition
-  (`android-shell.nix`).
+- `scripts/`: `apply-patches.sh` (optional, for unmodified upstream repos),
+  `build.sh`, `sign-release.sh`, `generate-release-keys.sh`, and the optional
+  NixOS FHS definition (`android-shell.nix`).
 
 ## Requirements
 
@@ -44,12 +50,14 @@ mkdir -p .repo/local_manifests
 cp local_manifests/pong.xml .repo/local_manifests/pong.xml
 repo sync -c --no-tags --no-clone-bundle -j16
 
-# 2. Apply the two patches (idempotent)
-ROM_DIR=$PWD scripts/apply-patches.sh
-
-# 3. Build (lineage_Pong, cp2a release config, userdebug)
+# 2. Build (lineage_Pong, cp2a release config, userdebug)
 ROM_DIR=$PWD scripts/build.sh
 ```
+
+The manifest already points `build/make` and `hardware/lineage/compat` at the
+patched forks, so no post-sync patching is needed. If you prefer syncing
+against the unmodified upstream repos, remove those two override blocks from
+the manifest and run `ROM_DIR=$PWD scripts/apply-patches.sh` before building.
 
 The unsigned OTA is produced at
 `out/target/product/Pong/crDroidAndroid-17.0-<date>-Pong-v13.2.zip`.

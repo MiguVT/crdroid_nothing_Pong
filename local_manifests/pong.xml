@@ -6,6 +6,19 @@
   <!-- Replace LineageOS sm8450 display HAL with Pong-Development fork -->
   <remove-project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8450/display" />
 
+  <!-- Patched infrastructure forks (Pong fixes on top of crDroid 17.0 / LineageOS 24.0) -->
+  <remove-project name="crdroidandroid/android_build" path="build/make" />
+  <project path="build/make" name="MiguVT/android_build" remote="pong" revision="17.0-pong">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <remove-project name="LineageOS/android_hardware_lineage_compat" path="hardware/lineage/compat" />
+  <project path="hardware/lineage/compat" name="MiguVT/android_hardware_lineage_compat" remote="pong" revision="lineage-24.0-pong" />
+
   <!-- Nothing Phone (2) / Pong device tree, vendor blobs and kernel (Android 17 / LineageOS 24.0) -->
   <project path="device/nothing/Pong" name="Pong-Development/device_nothing_Pong" remote="pong" revision="17" />
   <project path="vendor/nothing/Pong" name="Pong-Development/vendor_nothing_Pong" remote="pong" revision="17" />
