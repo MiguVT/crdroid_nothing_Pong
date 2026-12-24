@@ -89,9 +89,11 @@ signs the OTA/payload with `releasekey`.
 
 ## Install
 
-- Flash the signed OTA from the crDroid/OrangeFox recovery via `adb sideload`
-  or `fastboot` images; clean flash required when migrating from a build with
-  different signing keys.
+- Use [OrangeFox R12.0_3](https://github.com/MiguVT/ofox_device_nothing_Pong/releases/tag/R12.0_3-Stable-Pong)
+  (or newer) for A/B OTA sideload; earlier OrangeFox builds fail with
+  `ERROR: 1` because their recovery VINTF manifest lacked the boot HAL.
+- Flash the signed OTA via `adb sideload` or `fastboot` images; clean flash
+  required when migrating from a build with different signing keys.
 - Boot image/kernel is the Pong-Development branch `17` kernel built with the
   ROM. Custom kernels (e.g. NP2 Kernel AnyKernel3) can be flashed afterwards.
 
