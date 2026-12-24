@@ -97,6 +97,15 @@ signs the OTA/payload with `releasekey`.
 
 ## Release notes
 
+- `crDroidAndroid-17.0-20261224-Pong-v13.2-signed.zip`
+  - Android 17 / crDroid 13.2, security patch 2026-12-01, SDK 37.
+  - Signed with the maintainer's personal release keys (OTA cert CN=releasekey;
+    AVB SHA256_RSA4096 recovery/vbmeta and SHA256_RSA2048 vbmeta_system/vendor).
+  - Changes since 20261223: PIF/TrickyStore/keystore2 attestation fixes,
+    ParanoidGlyph M3E redesign, Pong device tree fixes (SF idle timer, Wi-Fi TX
+    levels, CPU runtime variant), Dolby fixes, SystemUI/ThemeStore clock fonts.
+  - SHA-256: `1c33586664b4d07402671762e78b23316e50d21d74b29315bb6e3be9ef2f2534`
+  - Release: https://github.com/MiguVT/crdroid_nothing_Pong/releases/tag/crdroid-13.2-20261224
 - `crDroidAndroid-17.0-20261223-Pong-v13.2-signed.zip`
   - Android 17 / crDroid 13.2, security patch 2026-12-01, SDK 37.
   - Signed with the maintainer's personal release keys (OTA cert CN=releasekey;
