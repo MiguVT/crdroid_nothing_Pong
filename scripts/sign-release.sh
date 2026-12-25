@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Re-sign a crDroid target_files package with personal release keys and build the signed OTA.
-# Run after `m target-files-package` (the build/make patch must be applied).
+# Re-sign a target_files package with personal keys and build the signed OTA.
+# Run after `m target-files-package`; requires the build/make patch.
 # Env: ROM_DIR, KEYS_DIR, TARGET_FILES_ZIP, SIGNED_TARGET_FILES, OUTPUT_ZIP.
 set -euo pipefail
 

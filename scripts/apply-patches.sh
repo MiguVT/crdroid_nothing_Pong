@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Apply the Pong-specific patches to a synced crDroid 17.0 source tree.
-# Usage: apply-patches.sh [ROM_DIR]   (default: $ROM_DIR or current directory)
+# Apply the Pong patches to a synced crDroid 17.0 tree.
+# Usage: apply-patches.sh [ROM_DIR] (default: $ROM_DIR or current directory)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

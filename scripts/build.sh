@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build crDroid 13.2 for Nothing Phone (2) / Pong (unsigned OTA; sign with sign-release.sh).
+# Build crDroid 13.2 for Pong. Output is unsigned; sign with sign-release.sh.
 # Usage: ROM_DIR=/path/to/crdroid scripts/build.sh
 set -euo pipefail
 

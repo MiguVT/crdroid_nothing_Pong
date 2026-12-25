@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Generate a fresh Android release signing key set for Nothing Phone (2) / crDroid 13.x.
-# Private keys are written to KEYS_DIR with mode 0600 (dir 0700). Never overwrite existing keys.
+# Generate Android release signing keys for crDroid 13.x on Pong.
+# Keys go to KEYS_DIR (dir 0700, files 0600). Existing keys are never overwritten.
 # Usage: KEYS_DIR=~/.android-certs ROM_DIR=/path/to/crdroid scripts/generate-release-keys.sh
 set -euo pipefail
 
