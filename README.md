@@ -99,6 +99,15 @@ signs the OTA/payload with `releasekey`.
 
 ## Release notes
 
+- `crDroidAndroid-17.0-20261225-Pong-v13.2-signed.zip`
+  - Android 17 / crDroid 13.2, security patch 2026-12-01, SDK 37.
+  - Signed with the maintainer's personal release keys (OTA cert CN=releasekey;
+    AVB SHA256_RSA4096 recovery/vbmeta and SHA256_RSA2048 vbmeta_system/vendor).
+  - Changes since 20261224: frameworks/base stability/camera/SystemUI/font/PCC
+    fixes, Settings font config strings, ParanoidGlyph preferences back to
+    system + M3E polish, crDroidSettings swipe-up Face Unlock.
+  - SHA-256: `238b5d489e54d2a00d2de6ff226e0059ee89b2121ccf6991a1ddbe2b3e2732b2`
+  - Release: https://github.com/MiguVT/crdroid_nothing_Pong/releases/tag/crdroid-13.2-20261225
 - `crDroidAndroid-17.0-20261224-Pong-v13.2-signed.zip`
   - Android 17 / crDroid 13.2, security patch 2026-12-01, SDK 37.
   - Signed with the maintainer's personal release keys (OTA cert CN=releasekey;
