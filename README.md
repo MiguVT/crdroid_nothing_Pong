@@ -93,6 +93,13 @@ plus `.sha256sum`. The script re-signs APKs/APEX/AVB and signs the OTA with
 
 ## Releases
 
+- `crDroidAndroid-17.0-20261226-Pong-v13.2-signed.zip`
+  - Changes since 20261225: Face Unlock swipe-up on lockscreen with hint,
+    SystemUI mixed screen recording crash fix, DisplayPolicy gesture lock
+    observer fix, MusicRecognition missing service handling, vendor addons
+    music recognition and association rules.
+  - SHA-256: `e68f05eb5fe8162533f90539646cab90c911e5fbeacf5e251c16c273310b76bb`
+  - https://github.com/MiguVT/crdroid_nothing_Pong/releases/tag/crdroid-13.2-20261226
 - `crDroidAndroid-17.0-20261225-Pong-v13.2-signed.zip`
   - Changes since 20261224: frameworks/base stability/camera/SystemUI/font/PCC
     fixes, Settings font config strings, ParanoidGlyph preferences back to
