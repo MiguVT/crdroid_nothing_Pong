@@ -93,6 +93,17 @@ plus `.sha256sum`. The script re-signs APKs/APEX/AVB and signs the OTA with
 
 ## Releases
 
+- `crDroidAndroid-17.0-20261229-Pong-v13.2-signed.zip`
+  - Changes since 20261226: Pong touch HAL with High touch polling rate
+    setting, vibrator composition primitives, touch gestures only active
+    while their sensor is in use, FOD HBM resets, BLE GATT connections up
+    to 10, Dolby boost stacking and DMS profile ID fixes, AOSPA Face
+    Unlock with no bouncer delay, QS icon packs and Wi-Fi styles, Dynamic
+    Bar Now Playing split, Bluetooth audio cutout and LHDCv5 fixes,
+    waipio skin thermal limits relaxed, RKP/KeyMint and Trickystore
+    RKP-only fixes, data SIM persistence and telephony state fixes.
+  - SHA-256: `468356ab28c2c47b2284646f581f892b111a7f012ec627c5d1cf6c3d115d7bb2`
+  - https://github.com/MiguVT/crdroid_nothing_Pong/releases/tag/crdroid-13.2-20261229
 - `crDroidAndroid-17.0-20261226-Pong-v13.2-signed.zip`
   - Changes since 20261225: Face Unlock swipe-up on lockscreen with hint,
     SystemUI mixed screen recording crash fix, DisplayPolicy gesture lock
