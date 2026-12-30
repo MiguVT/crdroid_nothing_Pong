@@ -93,6 +93,11 @@ plus `.sha256sum`. The script re-signs APKs/APEX/AVB and signs the OTA with
 
 ## Releases
 
+- `crDroidAndroid-17.0-20261230-Pong-v13.2-signed.zip`
+  - Changes since 20261229: SystemUI icon packs applied to QS tiles and
+    status bar icons, removed unused 144 Hz early/late SurfaceFlinger props.
+  - SHA-256: `d59df1cdc30001f0c349c57c5f5b2461b9afabc3987aea77863b73ba88e25e70`
+  - https://github.com/MiguVT/crdroid_nothing_Pong/releases/tag/crdroid-13.2-20261230
 - `crDroidAndroid-17.0-20261229-Pong-v13.2-signed.zip`
   - Changes since 20261226: Pong touch HAL with High touch polling rate
     setting, vibrator composition primitives, touch gestures only active
